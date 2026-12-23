@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Doskvol Courier — Archive No. 11</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #d0c8b8;
+      font-family: 'IM Fell English', Georgia, serif;
+      color: #1a1008;
+    }
+
+    .page {
+      width: 8.5in;
+      min-height: 14in;
+      margin: 0.25in auto;
+      background: #f5edd8;
+      padding: 0.28in 0.42in 0.35in 0.42in;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+      position: relative;
+    }
+
+    /* ── MASTHEAD ── */
+    .masthead {
+      text-align: center;
+      border-top: 3px double #1a1008;
+      border-bottom: 3px double #1a1008;
+      padding: 0.05in 0;
+      margin-bottom: 0.04in;
+    }
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 8pt;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.04in;
+      font-style: italic;
+    }
+    .masthead-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 52pt;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+    .masthead-sub {
+      font-size: 8.5pt;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-top: 0.02in;
+      font-style: italic;
+    }
+
+    /* ── SECTION RULES ── */
+    .rule { border: none; border-top: 1px solid #1a1008; margin: 0.04in 0; }
+    .rule-thick { border: none; border-top: 2px solid #1a1008; margin: 0.05in 0; }
+    .rule-double { border: none; border-top: 3px double #1a1008; margin: 0.05in 0; }
+
+    /* ── HEADLINES ── */
+    .main-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 44pt;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0.05in 0 0.03in 0;
+    }
+    .main-deck {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 10pt;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      margin-bottom: 0.04in;
+    }
+    .secondary-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 17pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.02in;
+    }
+    .secondary-deck {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 9pt;
+      font-weight: 600;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      line-height: 1.35;
+      margin-bottom: 0.04in;
+    }
+
+    /* ── IMAGE PLACEHOLDERS (swap for <img> with the same sizing) ── */
+    .img-placeholder {
+      width: 100%;
+      border: 1.5px dashed #6b5a44;
+      background: repeating-linear-gradient(45deg, #e6dcc3, #e6dcc3 8px, #ded3b8 8px, #ded3b8 16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.15in;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 8pt;
+      font-style: italic;
+      color: #4a3c2a;
+      line-height: 1.4;
+      margin-bottom: 0.03in;
+    }
+    .img-placeholder strong { display: block; font-style: normal; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.04in; }
+    .lead-image-block {
+      width: 100%;
+      height: 3.4in;
+      overflow: hidden;
+      margin-bottom: 0.03in;
+      border-top: 1px solid #1a1008;
+      border-bottom: 1px solid #1a1008;
+    }
+    .lead-image-block img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      display: block;
+    }
+    .side-image-block {
+      width: 100%;
+      height: 3.3in;
+      overflow: hidden;
+      margin-bottom: 0.03in;
+      border: 1px solid #1a1008;
+    }
+    .side-image-block img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      display: block;
+    }
+
+    /* ── TWO-COLUMN MAIN STORY TEXT ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 0.2in;
+      margin-bottom: 0.05in;
+    }
+    .two-col-left {
+      border-right: 1px solid #1a1008;
+      padding-right: 0.18in;
+    }
+
+    /* ── BODY TEXT ── */
+    p {
+      font-size: 9pt;
+      line-height: 1.45;
+      text-align: justify;
+      hyphens: auto;
+      margin-bottom: 0.05in;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Drop cap */
+    .drop-cap::first-letter {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 34pt;
+      font-weight: 700;
+      float: left;
+      line-height: 0.78;
+      margin: 0.03in 0.05in 0 0;
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      border-top: 2px solid #1a1008;
+      border-bottom: 2px solid #1a1008;
+      padding: 0.05in 0.05in;
+      margin: 0.06in 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 9.5pt;
+      font-style: italic;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    /* ── CAPTION ── */
+    .caption {
+      font-size: 7pt;
+      font-style: italic;
+      text-align: center;
+      margin-top: 0.02in;
+      line-height: 1.3;
+      margin-bottom: 0.06in;
+    }
+
+    /* ── SECONDARY STORY ── */
+    .secondary-story {
+      display: grid;
+      grid-template-columns: 1fr 2.4in;
+      gap: 0 0.16in;
+      padding-top: 0.05in;
+    }
+    .secondary-col-text {
+      padding-right: 0.14in;
+      border-right: 1px solid #1a1008;
+    }
+
+    /* ── COLUMN BYLINE ── */
+    .byline {
+      font-size: 7.5pt;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-style: italic;
+      margin-bottom: 0.04in;
+      display: block;
+    }
+
+    .editorial-head {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 7pt;
+      font-weight: 700;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── OFFICIAL NOTICE BOX (reprinted in the side story) ── */
+    .notice-box {
+      border: 1.5px solid #1a1008;
+      outline: 1px solid #1a1008;
+      outline-offset: 2px;
+      padding: 0.06in 0.1in;
+      margin: 0.07in 0.04in 0.08in;
+      text-align: center;
+    }
+    .notice-box .notice-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 10pt;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.02in;
+    }
+    .notice-box p { text-align: center; font-size: 8.5pt; line-height: 1.35; margin-bottom: 0.03in; }
+    .notice-box .notice-sign { font-style: italic; font-size: 7.5pt; }
+
+    /* ── PRINT STYLES ── */
+    .secondary-story.img-left { grid-template-columns: 2.4in 1fr; }
+    .secondary-story.img-left .secondary-col-img { padding-right: 0.14in; border-right: 1px solid #1a1008; }
+    .secondary-story.img-left .secondary-col-text { padding-right: 0; border-right: none; }
+    .archive-mark {
+      position: absolute;
+      top: 0.06in;
+      right: 0.42in;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 7.5pt;
+      letter-spacing: 0.04em;
+      color: #8a7458;
+      transform: rotate(-1.5deg);
+    }
+    .bottom-row { display: grid; grid-template-columns: 2fr 1fr; gap: 0 0.16in; padding-top: 0.05in; }
+    .bottom-left { border-right: 1px solid #1a1008; padding-right: 0.14in; }
+    .secondary-story.narrow { display: block; padding-top: 0; }
+    .secondary-story.narrow .secondary-col-text { border-right: none; padding-right: 0; }
+    .float-img { float: right; width: 1.85in; margin: 0.03in 0 0.04in 0.14in; }
+    .float-img .caption { margin-bottom: 0; }
+    .col-headline { font-family: 'Playfair Display', Georgia, serif; font-size: 13pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.1; margin-bottom: 0.02in; }
+    .gondolier-col p:last-child { margin-bottom: 0; }
+    @media print {
+      body { background: none; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        width: 100%;
+        padding: 0.25in 0.38in;
+      }
+      @page { size: 8.5in 14in; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="archive-mark">Archive No. 11 &middot; After the Fall</div>
+
+    <!-- MASTHEAD -->
+    <div class="masthead">
+      <div class="masthead-top">
+        <span>Vol. XLV &nbsp;&bull;&nbsp; No. 57</span>
+        <span>24th Ashmonth &nbsp;&bull;&nbsp; Longnight Eve</span>
+        <span>One Copper Bit</span>
+      </div>
+      <div class="masthead-name">The Doskvol Courier</div>
+      <div class="masthead-sub">All the News from Doskvol to the Deathlands &nbsp;&bull;&nbsp; The Longnight Number</div>
+    </div>
+
+    <!-- MAIN HEADLINE -->
+    <div class="main-headline">Whose Tithe Is It?</div>
+    <div class="main-deck">A Month After the Beast, the Docks Cannot Agree Where Their Coin Belongs &mdash; The Meridian Circle Quarrels With Itself on the Quays &mdash; A Cloaked Woman Seen on the Night of the Beast &mdash; And the Grinders Offer to &ldquo;Do It Proper&rdquo;</div>
+    <hr class="rule-thick">
+
+    <!-- FULL-WIDTH LEAD IMAGE -->
+    <div class="lead-image-block">
+      <img src="img/S11_tithe.png" alt="On a crowded night quay, bewildered dockworkers hold coin purses while grey-hooded cult members talk at them and argue among themselves; far out on the water, a rowboat of hooded figures pokes the sea with long poles" style="object-position: center 50%;">
+    </div>
+    <p class="caption"><em>Tithesday on the quays, as it was described to this paper.</em></p>
+
+    <!-- TWO-COLUMN TEXT -->
+    <div class="two-col">
+
+      <!-- LEFT COLUMN -->
+      <div class="two-col-left">
+        <span class="byline">By Bess Garrity, Our Correspondent on the Docks</span>
+        <p class="drop-cap">It has been a month since the beast, and I have been asked so often what came of it that I will set it all down at once.</p>
+        <p>It has not come back. Nothing bigger than a dog-eel has troubled the bay since. The Meridian Circle has taken to rowing out past the quays in borrowed skiffs and prodding the water with long poles, for what purpose they will not say. They row badly, and two of them have gone in. The dockers have started bringing chairs. Davey Moult was never found.</p>
+        <p>Those who were on the quays that night have had a month to compare notes, and a few odd things keep coming up. Before the beast rose, the water went wrong: flat as a plate, though the wind was up, and dark as ink, and every gull in the harbor left at once. Old hands now say that if you see the bay go like that again, get off the quay. The dust that came down wet, which I wrote of last month, left stains on the boards that will not scrub out. And two people, separately and only in passing, mentioned a woman in a grey cloak walking briskly away while everyone else stared at the water. &ldquo;Took her for Circle folk,&rdquo; said one. &ldquo;But she wasn&rsquo;t right.&rdquo; I should like a word with her, and I mean to find her.</p>
+        <p>Which brings me to Tithesday, the last before Longnight. A month ago the dockers paid without looking at the water. This time they could not stop looking at it. The hunting fleets are home for the winter, the quays are packed, and every man on them is carrying more coin than he can spare. &ldquo;Double,&rdquo; Tam Fennick told me, holding up a purse I would not have trusted to his whole crew. &ldquo;Double, and pray it&rsquo;s enough.&rdquo;</p>
+        <p style="text-align-last: justify;">He was not allowed to throw it. Before the first purse went over,</p>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="two-col-right">
+        <div class="pull-quote" style="margin-top:0;">&ldquo;I was told three times what She wants, by three people, and they gave Her three names.&rdquo;</div>
+        <p>men of the Meridian Circle were on the quay, and they were not of one mind.</p>
+        <p>The first, a narrow man in grey, told the crowd the coin should come to the Circle, &ldquo;to be offered rightly, as the Lady of Doskvol asks.&rdquo; A second shouted him down. &ldquo;The Mistress has asked no such thing. It goes in the water, as it always has.&rdquo; A third, a woman with dust to her elbows, told them both they were fools: Our Lady of Hands wanted it paid twice over, and paid tonight.</p>
+        <p>Each swore that <em>She</em> had told them so. I was told three times what She wants, by three people, and they gave Her three names. Nobody on that quay seemed to find this strange but me.</p>
+        <p>While they argued, a crew of Grinders came down the quay with a strongbox and a ledger of their own. Readers will know the Grinders as Skovlander factory hands, scarred and patched and held together by stubbornness, who have hauled beside the dockers for years. Their offer was plain: let them collect the tithe, count it, and row it out past the breakwater themselves. &ldquo;No more arguing on the quay,&rdquo; said Sercy, who speaks for Hutton&rsquo;s people and who has, in place of hands, a hook and a pair of calipers. &ldquo;We count it true, we carry it out, it&rsquo;s done proper.&rdquo;</p>
+        <p>I watched her count, and she counts quickly. I asked her how much of it would reach the water. &ldquo;All that&rsquo;s owed,&rdquo; she said. A good many dockers handed their purses over. A good many did not.</p>
+        <p>By the end of the night the tithe had gone three ways: into the water, into the Circle&rsquo;s satchels, and into the Grinders&rsquo; strongbox. Next Tithesday the dockers will have to choose again. Not one of them could tell me which of the three the sea would prefer.</p>
+      </div>
+
+    </div>
+
+    <hr class="rule-double">
+
+    <!-- SECONDARY STORY (image on the RIGHT this issue) -->
+    <div class="bottom-row">
+      <div class="bottom-left">
+      <div class="secondary-story narrow">
+
+      <!-- TEXT COLUMN -->
+      <div class="secondary-col-text">
+        <div class="secondary-headline">A Lady of Many Names</div>
+        <div class="secondary-deck">Who Is the Savior of the Dust? Readers Write In, and the Old Stories Answer in Too Many Voices</div>
+        <span class="byline">By Ambrose Kettlewell, Our Correspondent on Civic Curiosities</span>
+        <div class="secondary-col-img float-img">
+        <div class="side-image-block" style="height:3.4in;">
+          <img src="img/S11_lady.png" alt="A crude old woodcut of a tall hooded woman, face in shadow, with too many hands reaching from her sleeves and robe" style="object-position: center 30%;">
+        </div>
+        <p class="caption"><em>&ldquo;The Lady,&rdquo; from a broadsheet of uncertain age in the author&rsquo;s collection.</em></p>
+      </div>
+        <p class="drop-cap">Since the night of the beast, I have received more letters than in any month of my career, and nearly all of them ask the same thing: who, or what, is the Lady who drove it off?</p>
+        <p>I cannot tell them. I can tell them what the city has always said, in the stories grandmothers tell by the window-lamp at Longnight, which is a great deal, and very little of it agrees. In Crow&rsquo;s Foot she is the <strong>Mistress of Mirrors</strong>; in Silkshore, the <strong>Lady of Mirrors</strong>. The old traders of the Docks call her the <strong>Lady of Hands</strong>, and their grandmothers called her the <strong>Mistress of Hands</strong>. Charhollow speaks of a <strong>Lady of Dust</strong>, and a woman of ninety, on a Longnight Eve long ago, told me of the <strong>Handmaiden</strong>.</p>
+        <p>Nor do the stories agree on her habits. One teller swore she will show you every clause of a bargain; the next, that she names her price only after the work is done. She will buy anything, or she never answers at all. She keeps her hands folded, or open, or wrings them, depending on whom you ask. Stories grow in the telling, and these have had a very long time to grow.</p>
+        <p>I meant to make a tidy list of it. I cannot. For every name I ran down, two more turned up behind it, in a different district and a different grandmother&rsquo;s mouth, and I stopped writing them down when I ran out of page. If any reader knows how many names one Lady needs, I should be glad of a letter.</p>
+
+
+      </div>
+
+
+    </div>
+
+      </div>
+      <div class="gondolier-col">
+        <div class="col-headline">The Gondoliers Answer</div>
+        <div class="secondary-deck">&ldquo;Make Up Their Damned Minds&rdquo;</div>
+        <img src="img/S11_gondoliers.png" alt="The Gondoliers' mark: two crossed oars over three wavy lines of water" style="display:block; width:1.1in; height:1.1in; object-fit:contain; margin:0.04in auto 0.05in; mix-blend-mode:multiply;">
+        <span class="byline">By Bess Garrity</span>
+        <p>Further to my report of last month: the Gondoliers have now spoken to this paper. Their leader, Eisele, received me on her own boat and did not once raise her voice.</p>
+        <p>&ldquo;The Circle has come to us four times,&rdquo; she said, &ldquo;with four different requests. Be on the water every night. Stay off it. Carry their people past the breakwater. On no account carry anyone past the breakwater. When they make up their damned minds, they may come back. Until then, we will handle the water the way <em>we</em> think it should be handled, and those Circle folk can go pound dust.&rdquo;</p>
+        <p>As for the Circle men out on the bay with their poles, she was less serene. &ldquo;They don&rsquo;t know the water, they don&rsquo;t know what they&rsquo;re poking, and sooner or later something is going to poke back. Somebody is going to get hurt.&rdquo;</p>
+      </div>
+    </div>
+    <hr class="rule-double">
+    <p class="caption" style="font-size:8.5pt; margin:0.04in 0 0;"><em>The Courier wishes its readers bright lamps and quiet dead this Longnight. Renew your wards, and keep your lamp lit.</em></p>
+
+  </div>
+</body>
+</html>
